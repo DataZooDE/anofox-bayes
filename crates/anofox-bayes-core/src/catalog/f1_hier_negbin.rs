@@ -1096,10 +1096,9 @@ mod inference_tests {
         // The per-group rate is the number the agent reads, so it is checked per
         // group and not only on average.
         let mut covered = 0;
-        for j in 0..panel.n_groups {
+        for (j, &truth) in panel.true_rate.iter().enumerate().take(panel.n_groups) {
             let r = sorted(grouped(&f.posterior, &format!("SKU-{j:04}"), "rate"));
-            if panel.true_rate[j] >= quantile(&r, 0.05) && panel.true_rate[j] <= quantile(&r, 0.95)
-            {
+            if truth >= quantile(&r, 0.05) && truth <= quantile(&r, 0.95) {
                 covered += 1;
             }
         }
