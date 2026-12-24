@@ -12,6 +12,11 @@ where compatibility is actually promised.
 
 ## [Unreleased]
 
+### Fixed
+
+- Telemetry obeys `enable_external_access = false`, and a telemetry server that hangs up no longer ends the process
+  (SIGPIPE on Linux and macOS). Nothing is sent from CI.
+
 ## [2026.10.24]
 
 ### Added — DuckDB 2.0

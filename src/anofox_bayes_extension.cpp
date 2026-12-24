@@ -4,7 +4,7 @@
 
 #include "duckdb.hpp"
 #include "duckdb/main/extension/extension_loader.hpp"
-#include "telemetry.hpp"
+#include "telemetry_duckdb.hpp"
 #include "anofox_bayes_banner.hpp"
 
 // Deliberately outside namespace duckdb: the banner library is DuckDB-agnostic
@@ -79,6 +79,8 @@ void LoadInternal(ExtensionLoader &loader) {
 #ifdef ANOFOX_TELEMETRY_ENABLED
 	RegisterTelemetryOptions(loader);
 
+	// Before any event: none is sent while enable_external_access is false.
+	FollowExternalAccess(loader.GetDatabaseInstance());
 	auto &telemetry = PostHogTelemetry::Instance();
 	telemetry.SetAPIKey("phc_t3wwRLtpyEmLHYaZCSszG0MqVr74J6wnCrj9D41zk2t");
 
